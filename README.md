@@ -1,124 +1,321 @@
-# itue301-exam-d25ce149-A
+# SwiftParcel - Courier Booking and Tracking System
 
-SwiftParcel courier booking and tracking, ITUE301 Set A, D25CE149, batch A.
+- Subject - ITUE301
+- Roll number - D25CE149
+- Set - A
+- Project - SwiftParcel
 
-## Run locally
+Repository: https://github.com/Parthchauh/itue301-exam-d25ce149-A
 
-Requires Node.js 22.12+ and MongoDB. Start the MongoDB service locally or use an Atlas connection string.
+## About the project
 
-1. Copy the root .env.example to .env. Set MONGO_URI to your MongoDB database and JWT_SECRET to a long random secret. PORT defaults to 4100.
-2. In backend run npm install, npm run seed, then npm start. You can also start with node server.js from backend.
-3. Copy frontend/.env.example to frontend/.env and set VITE_API_URL to the backend URL including /api/v1.
-4. In frontend run npm install and npm run dev. Open the URL printed by Vite.
-5. Register a customer in the UI. To create an agent, register another account, then run the following in mongosh against your database.
+SwiftParcel is a courier booking and tracking system. Customers can register, login, book parcels and check their parcel status. They can also cancel a parcel if it is still in booked status.
 
-```js
-db.Customer.updateOne({email: "your-agent@example.com"}, {$set: {role: "agent"}})
+There is also an agent side for updating parcel delivery status. Agent accounts can manage hub availability through the API.
+
+The project is made using React for frontend, Node.js and Express for backend and MongoDB for storing the data.
+
+## How to run the project locally
+
+Before starting, make sure Node.js version 22.12 or above and MongoDB are installed. You can use local MongoDB or MongoDB Atlas.
+
+Copy the root .env.example file and rename it to .env.
+Set the MONGO_URI and JWT_SECRET values. PORT is 4100 by default.
+Open the backend folder and run:
+```bash
+npm install
+npm run seed
+npm start
 ```
 
-Sign in again after changing roles. Production frontend commands are npm run build and npm run preview. Real environment files and dependencies are ignored by Git.
+You can also start the backend using node server.js.
 
-## Architecture and rules
+Now go to the frontend folder and copy .env.example to .env.
+Set VITE_API_URL to your backend API URL with /api/v1 at the end.
+Install and start the frontend:
+```bash
+npm install
+npm run dev
+```
 
-frontend/src/components contains NavBar, ProtectedRoute and the presentational ParcelCard. Pages are under frontend/src/pages. AuthContext exposes customer, token, role, login and logout, with a per-tab session. AgentPanel uses React.lazy and Suspense.
+Open the localhost URL shown in the terminal.
 
-The backend uses the exact collection names Customer, Hub and Parcel. Seed creates three hubs including a closed hub. Passwords use bcrypt and are excluded from API profiles. JWTs expire in one hour. Public registration always assigns the customer role.
+First register a customer account from the UI.
 
-Parcel booking computes charge on the server. Status transitions and cancellation use conditional MongoDB updates to protect against concurrent updates. Each customer list is scoped to the authenticated customer and populates origin hub name and city. The hubs cache has a 60-second TTL and a revision check prevents an overlapping invalidation from storing a stale result.
+To create an agent account, register another account and then open mongosh and run this query using your database:
+
+```js
+db.Customer.updateOne(
+  { email: "your-agent@example.com" },
+  { $set: { role: "agent" } }
+)
+```
+
+After changing the role, logout and login again so the new role is loaded.
+
+For production frontend build, use:
+
+```bash
+npm run build
+npm run preview
+```
+
+Real .env files and node_modules are ignored by Git.
+
+## Project structure and some implementation details
+
+The frontend has separate folders for components and pages.
+
+Some of the main components are:
+
+- NavBar
+- ProtectedRoute
+- ParcelCard
+
+All pages are inside frontend/src/pages.
+
+AuthContext is used for authentication. It stores the customer details, token and role and also provides login and logout functions. The session is maintained per browser tab.
+
+AgentPanel is loaded using React.lazy and Suspense so it is not included in the initial page loading.
+
+On the backend, the MongoDB collection names used are exactly Customer, Hub and Parcel.
+
+Some other things implemented:
+
+- Passwords are hashed using bcrypt.
+- Password fields are not returned in API profiles.
+- JWT tokens expire after one hour.
+- Public registration always creates a customer account.
+- Three hubs are created through the seed file, including one closed hub.
+- Parcel booking charges are calculated on the backend.
+- Customers can only see their own parcels.
+- Origin hub name and city are populated in the parcel list.
+- Parcel cancellation and status updates use conditional MongoDB updates to avoid conflicting updates.
+- Delivery status can only move to the next stage.
+
+The hubs API also has caching with a 60 second TTL. A revision check is used so that an old cache result is not stored if an invalidation happens while another request is running.
 
 ## API endpoints
 
-| Method | Path under /api/v1 | Access |
+All API routes are under /api/v1.
+
+| Method | Endpoint | Access |
 | --- | --- | --- |
-| POST | /auth/register | Public, creates customer |
+| POST | /auth/register | Public |
 | POST | /auth/login | Public |
 | GET | /hubs | Public |
 | PATCH | /hubs/:id | Agent |
 | POST | /parcels | Customer |
 | GET | /parcels/my | Customer |
-| PATCH | /parcels/:id/cancel | Owner, booked status |
-| PATCH | /parcels/:id/status | Agent, next delivery stage |
+| PATCH | /parcels/:id/cancel | Parcel owner |
+| PATCH | /parcels/:id/status | Agent |
 
-The API reaches Richardson Maturity Model level 2 through resource URLs, HTTP methods and meaningful status codes.
-Responses provide resource data and errors, with no hypermedia action links.
+The API follows Richardson Maturity Model Level 2 because it uses resource URLs, HTTP methods and proper HTTP status codes.
 
-## Task 2 bundle measurements
+It returns resource data and error responses. Hypermedia links are not implemented.
 
-The same source and locked dependencies were built with eager AgentPanel import, then with React.lazy.
+## Task 2 - Lazy loading measurement
 
-| Build | Main JavaScript bytes | Main JS decimal kB |
-| --- | ---: | ---: |
-| Eager | 271297 | 271.297 |
-| Lazy | 271558 | 271.558 |
+For this task I compared the frontend build with AgentPanel imported normally and then with React.lazy.
 
-The separate AgentPanel chunk is 1133 bytes. The small panel makes the lazy runtime overhead larger than the code removed from the main bundle, so the measured main bundle increases by 261 bytes. The panel is still fetched on navigation to /agent. Raw build outputs are in evidence/.
+Both builds used the same source and locked dependencies.
 
-## Task 3 verification
+| Build type | Main JS bytes | Main JS kB |
+| --- | --- | --- |
+| Eager loading | 271297 | 271.297 |
+| Lazy loading | 271558 | 271.558 |
 
-A Postman collection is included in evidence/SwiftParcel.postman_collection.json. The measured run used Newman, Postman's command-line runner, against the real MongoDB database. The original performance run completed 34 requests and 54 assertions. The expanded Set A audit completed 48 requests and 71 assertions with zero failures in a separate MongoDB database. Both runs are saved under evidence/.
+The separate AgentPanel chunk generated by lazy loading is 1133 bytes.
 
-The collection environment requires baseUrl, customerEmail (unused email), agentEmail, otherEmail (empty customer account) and password. Run against a disposable database after seeding. API results with tokens omitted are in evidence/api-results.json.
+One thing I noticed is that the lazy build main bundle is actually 261 bytes bigger. This is because AgentPanel is very small, so the extra lazy loading runtime code is slightly bigger than the code removed from the main bundle.
 
-Validated registration role, duplicate email 409, authentication, owner-only cancellation, missing-token 401, forbidden-role 403, invalid identifier 400, unavailable hubs, server charge, forward-only delivery status, account isolation, populated origin and 404 handling.
+Still, AgentPanel is loaded separately when the user navigates to /agent.
 
-## Task 5 cache measurements
+The original build outputs are available in the evidence/ folder.
 
-Measured in the real Postman desktop app against the local audit API. The first MISS follows TTL expiry. The next two MISS responses follow agent hub toggles, which invalidate the cache. The second toggle restores the original hub availability.
+## Task 3 - API testing using Postman
 
-| Run | MISS ms | HIT ms |
-| --- | ---: | ---: |
+I created a Postman collection for testing the API. The file is:
+
+evidence/SwiftParcel.postman_collection.json
+
+I used Newman for the original performance testing against the real MongoDB database.
+
+The first run completed 34 requests and 54 assertions.
+
+After that I added more tests for the Set A requirements. The expanded audit run completed 48 requests and 71 assertions with zero failures. This was done using a separate MongoDB database.
+
+The Postman environment needs these variables:
+
+- baseUrl
+- customerEmail (unused email)
+- agentEmail
+- otherEmail (empty customer account)
+- password
+
+The database should be seeded before running the collection. It is better to use a disposable database for testing.
+
+The API results with tokens removed are saved in evidence/api-results.json.
+
+Some of the things tested were:
+
+- Customer registration and role assignment.
+- Duplicate email returning 409.
+- Login and authentication.
+- Owner-only parcel cancellation.
+- Missing token returning 401.
+- Wrong role returning 403.
+- Invalid ID returning 400.
+- Unavailable hub handling.
+- Server-side parcel charge calculation.
+- Forward-only parcel status updates.
+- Customer account isolation.
+- Populated origin hub details.
+- 404 handling for missing resources.
+
+## Task 5 - Cache testing
+
+I tested the hub cache using the real Postman desktop application against my local audit API.
+
+The first MISS happens after the cache TTL expires.
+
+The next two MISS responses happen because an agent changes the hub availability. These changes invalidate the cache. The second toggle restores the original hub availability.
+
+The measured results are:
+
+| Run | MISS (ms) | HIT (ms) |
+| --- | --- | --- |
 | 1 | 91 | 19 |
 | 2 | 19 | 23 |
 | 3 | 21 | 19 |
 | Average | 43.67 | 20.33 |
 
-The HIT average was 23.33 ms lower in this sample. Individual timings vary, including a 23 ms HIT after a 19 ms MISS. All six screenshots and the measured values are in evidence/postman-timings.json and evidence/postman-*.png.
+The average HIT response was 23.33 ms faster in this test.
 
-The custom EventEmitter emits parcel-booked after the parcel is saved. Its separate listener waits two seconds asynchronously. For the booking captured in Postman, the server logged its 201 response in 126.31 ms, before the matching notification completed 2.007 seconds after it started. Postman measured 152 ms for the complete client request. See evidence/notification-postman.log.
+The timings vary between requests. For example, one HIT took 23 ms even though the MISS before it took only 19 ms.
+
+I have included all six Postman screenshots and the timing values in:
+
+evidence/postman-timings.json
+evidence/postman-*.png
+
+## EventEmitter notification
+
+I also implemented a custom EventEmitter for the parcel booking notification.
+
+After a parcel is saved successfully, the backend emits the parcel-booked event.
+
+A separate listener handles the notification asynchronously and waits for two seconds.
+
+For the booking tested through Postman, the server returned the 201 response in 126.31 ms. The notification completed 2.007 seconds after it started.
+
+Postman measured the complete request in 152 ms.
+
+This shows that the notification does not make the booking API wait for the full two seconds.
+
+The server log is available at evidence/notification-postman.log.
 
 ## Scaling analysis
 
-Three backend instances each hold a separate node-cache, so a write invalidates only one instance and other instances can serve stale hubs.
-Use a shared Redis cache with a consistent invalidation strategy and a 60-second TTL.
-An in-process EventEmitter loses unfinished notifications on process exit and cannot coordinate work across instances.
-Use a durable queue such as BullMQ with Redis or RabbitMQ, with retryable workers and idempotent notifications.
-Shared persistent state lets API instances remain stateless and independently replaceable.
+With three backend instances, each one has its own node-cache, so an update on one instance can leave old hub data on the others.
+Redis can provide a shared cache with coordinated invalidation and the same 60 second TTL.
+The in-process EventEmitter can lose unfinished notifications if a server stops, and it cannot coordinate jobs across instances.
+A queue like BullMQ with Redis or RabbitMQ gives separate workers, retries and idempotent handling to avoid duplicate notifications.
+Keeping persistent state in shared services lets backend instances stay stateless and scale independently.
 
-## Report and evidence
+## Report and evidence files
 
-D25CE149_SetA_Report.pdf contains implementation evidence and measured results. Browser checks cover login, protected routes, role redirects, filtering without a second request, live charge, booking, cancellation and logout.
+The project report is included in the repository:
 
-Real Postman desktop screenshots show a 201 booking, 400 invalid weight, 409 duplicate email, three MISS/HIT pairs, and an agent hub toggle. MongoDB Compass shows the same Postman-created parcel saved in the Parcel collection of swiftparcel_seta_audit_20261208. The report also includes frontend, build, Network and saved server-log evidence.
+D25CE149_SetA_Report.pdf
+
+It contains the implementation details, screenshots and measured results.
+
+Some of the browser testing done includes:
+
+- Login and registration.
+- Protected routes and role redirects.
+- Filtering parcels without making another API request.
+- Live parcel charge calculation.
+- Booking a parcel.
+- Parcel cancellation.
+- Logout.
+
+I have also included real screenshots from the Postman desktop application showing:
+
+- Successful 201 parcel booking.
+- Invalid weight returning 400.
+- Duplicate email returning 409.
+- Three MISS and HIT cache pairs.
+- Agent changing hub availability.
+
+MongoDB Compass screenshot also shows the same parcel created through Postman inside the Parcel collection of swiftparcel_seta_audit_20261208.
+
+The report includes frontend screenshots, build output, Network tab screenshots and server logs.
 
 ## Set A verification
 
-| Requirement | Source or verification |
+The following table shows where the main requirements were implemented and checked.
+
+| Requirement | Implementation / verification |
 | --- | --- |
-| Required pages, components, routing and AuthContext | frontend/src, browser workflow passed |
-| API-driven parcel list, local status filter and cancellation | MyParcelsPage, browser workflow passed |
-| Agent-only lazy route and separate bundle | App.jsx, build and DevTools screenshots |
-| Eight REST endpoints, JWT, bcrypt and middleware pipeline | backend/routes and backend/middleware, API assertions passed |
-| Exact collections, schema constraints and compound index | backend/models, live MongoDB checks |
-| Hub availability, server charge, ownership and status flow | API assertions including delivered terminal state |
-| TTL cache, HIT/MISS headers and invalidation | Three measured MISS/HIT pairs and API assertions |
-| EventEmitter and two-second background notification | events, listeners and notification.log |
-| README measurements and scaling analysis | Sections above |
-| Report evidence | Required screenshots and measured outputs included in the report |
+| Required pages and components | frontend/src, browser testing |
+| AuthContext and routing | Implemented and tested |
+| Parcel list and status filter | MyParcelsPage |
+| Parcel cancellation | Tested through browser |
+| Agent-only lazy route | App.jsx and separate build chunk |
+| REST API endpoints | Backend routes |
+| JWT and bcrypt | Backend authentication |
+| Exact MongoDB collections | Backend models and database checks |
+| Hub availability | API testing |
+| Server-side charge calculation | API assertions |
+| Parcel ownership | API assertions |
+| Delivery status flow | Forward-only status validation |
+| TTL cache | MISS/HIT response headers |
+| Cache invalidation | Agent hub toggle testing |
+| EventEmitter notification | Server logs and Postman |
+| Scaling analysis | Explained above |
+| Report evidence | Included in PDF and evidence folder |
 
-Faculty Google Form submission remains pending.
+## Clean installation and production testing
 
+I also tested the project from a clean Git checkout to make sure it works after installation.
 
-## Clean installation and production verification
+Testing was done on 8 December 2026 using Node.js 22.23.5 and the committed package lockfiles.
 
-Verified a clean Git checkout using Node.js 22.23.5 and the committed lockfiles on 8 December 2026.
+The following checks were completed:
 
-- Backend and frontend npm ci passed.
-- MongoDB seeding and npm start passed.
-- The Vite production build and npm run preview passed, including a separate AgentPanel chunk.
-- All 71 assertions passed across 48 API requests.
-- Production browser checks passed registration, login, booking, live charge, cancellation without refetch, filtering, logout and agent access.
-- Additional browser checks passed all five badge colors, conditional controls, protected routes, loading, exact failure text and logout on 401.
+- Backend npm ci completed successfully.
+- Frontend npm ci completed successfully.
+- MongoDB seeding worked.
+- Backend started using npm start.
+- Vite production build completed successfully.
+- npm run preview worked.
+- AgentPanel was generated as a separate chunk.
+- All 71 API assertions passed across 48 requests.
+- Registration and login were tested in the production browser.
+- Parcel booking and live charge calculation worked.
+- Parcel cancellation worked without another refetch.
+- Parcel filtering and logout worked.
+- Agent access was checked.
 
-The verification used separate ports and a separate MongoDB database. The local review app remains at http://localhost:5173. Results are saved in evidence/final-verification.json and evidence/clean-verification-results.json.
+I also checked all five badge colours, conditional controls, protected routes, loading states, exact error messages and logout when the API returns 401.
 
-The current GitHub tree contains one report at D25CE149_SetA_Report.pdf, updated with the real desktop screenshots and these verification results.
+The verification was done using separate ports and a separate MongoDB database.
+
+The local review app is available at:
+
+http://localhost:5173
+
+The verification results are saved in:
+
+evidence/final-verification.json
+evidence/clean-verification-results.json
+
+The current GitHub repository contains one report file named D25CE149_SetA_Report.pdf. I updated it with the actual Postman desktop screenshots and the final verification results.
+
+## Final note
+
+The repository name is itue301-exam-d25ce149-A. The report file is D25CE149_SetA_Report.pdf.
+
+The faculty Google Form submission is still pending.
