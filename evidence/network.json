@@ -1,0 +1,26 @@
+[
+  {
+    "phase": "Before opening /agent",
+    "file": "/book",
+    "status": 200,
+    "type": "Document"
+  },
+  {
+    "phase": "Before opening /agent",
+    "file": "/assets/index-CLae66l6.css",
+    "status": 200,
+    "type": "Stylesheet"
+  },
+  {
+    "phase": "Before opening /agent",
+    "file": "/assets/index-Ct3yQF5s.js",
+    "status": 200,
+    "type": "Script"
+  },
+  {
+    "phase": "After opening /agent",
+    "file": "/assets/AgentPanel-COTQ9F6J.js",
+    "status": 200,
+    "type": "Script"
+  }
+]
