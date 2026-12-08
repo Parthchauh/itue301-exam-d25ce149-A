@@ -1,0 +1,58 @@
+* { box-sizing: border-box; }
+:root { font-family: "DM Sans", "Segoe UI", sans-serif; color: #193329; background: #f5f5ee; font-synthesis: none; }
+body { margin: 0; }
+header { background: #19382c; color: #fff; }
+nav, main { width: min(1100px, calc(100% - 48px)); margin: auto; }
+nav, .navlinks, .row, .pagehead, .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+nav { min-height: 78px; }
+a { color: inherit; }
+nav a { text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 750; letter-spacing: -1px; }
+.brandmark { display: grid; place-items: center; background: #d5ee98; color: #18372b; border-radius: 8px; width: 35px; height: 35px; font-size: 28px; line-height: 1; }
+.navlinks { font-size: 15px; }
+.navlinks [aria-current=page] { color: #d5ee98; }
+.linkbutton { background: transparent; padding: 7px 0; color: #fff; }
+main { padding: 58px 0; }
+h1, h2, p, dl { margin: 0; }
+h1 { font-size: clamp(40px, 6vw, 70px); letter-spacing: -.06em; line-height: 1.05; margin-bottom: 28px; font-weight: 650; }
+h2 { font-size: 27px; letter-spacing: -.045em; }
+.login-layout { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; min-height: 75vh; gap: 8%; }
+.login-intro p { max-width: 350px; font-size: 18px; line-height: 1.55; color: #516055; }
+.route-art { display: flex; align-items: center; max-width: 240px; margin-top: 36px; }
+.route-art i { font-style: normal; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #527257; }
+.route-art i:last-child { background: #d5ee98; }
+.route-art b { flex: 1; border-top: 2px dashed #89a68d; }
+.panel, .parcel { background: #fffefa; border: 1px solid #d9ded3; border-radius: 16px; padding: 30px; }
+.panel h2 { margin-bottom: 23px; }
+.booking { max-width: 640px; }
+form, label { display: grid; }
+form { gap: 18px; }
+label { gap: 7px; font-size: 14px; font-weight: 600; }
+input, select { padding: 11px 12px; border-radius: 7px; border: 1px solid #acb8ac; color: #193329; font: inherit; background: white; width: 100%; }
+button, .button { font: inherit; font-weight: 600; cursor: pointer; background: #24523a; color: white; padding: 11px 18px; border: 0; border-radius: 7px; text-decoration: none; }
+button:disabled { opacity: .55; cursor: wait; }
+.secondary { background: transparent; color: #294c38; border: 1px solid #adbbae; }
+[role=alert] { color: #9b2929; }
+.estimate, .success { padding: 16px; border-radius: 8px; background: #e8efdb; overflow-wrap: anywhere; }
+.twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pagehead h1 { margin: 0; }
+.toolbar { justify-content: space-between; border-bottom: 1px solid #cdd6c9; margin: 32px 0 24px; padding-bottom: 18px; color: #516055; }
+.toolbar label { display: flex; align-items: center; gap: 13px; white-space: nowrap; }
+.toolbar select { width: auto; min-width: 150px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 18px; }
+.parcel { display: flex; flex-direction: column; gap: 15px; align-items: flex-start; }
+.row { align-self: stretch; min-height: 25px; }
+.pill, .express { font-size: 12px; font-weight: 700; }
+.pill { border-radius: 20px; padding: 5px 10px; }
+.blue { background: #daeafe; color: #174d85; } .orange { background: #ffebca; color: #764400; }
+.purple { background: #efe3fa; color: #683b84; } .green { background: #dfefdf; color: #315e33; }
+.grey { background: #e9e9e6; color: #555; } .express { color: #655128; letter-spacing: .08em; }
+.tracking { font: 12px/1.5 ui-monospace, monospace; color: #516055; overflow-wrap: anywhere; }
+.details { width: 100%; display: flex; justify-content: space-between; border-top: 1px solid #e0e5da; padding: 15px 0 0; }
+dt { font-size: 13px; color: #516055; } dd { margin: 4px 0 0; font-weight: 650; }
+@media (max-width: 720px) {
+  nav, main { width: calc(100% - 32px); } nav { flex-wrap: wrap; padding: 14px 0; gap: 10px; }
+  .navlinks { gap: 12px; flex-wrap: wrap; } .login-layout { grid-template-columns: 1fr; gap: 30px; }
+  main { padding-top: 32px; } .route-art { display: none; } .panel, .parcel { padding: 20px; }
+  .pagehead, .toolbar, .toolbar label { flex-wrap: wrap; } .twocol { grid-template-columns: 1fr; }
+}
