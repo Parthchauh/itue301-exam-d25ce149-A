@@ -1,4 +1,4 @@
-# itue301--exam-d25ce149-A
+# itue301-exam-d25ce149-A
 
 SwiftParcel courier booking and tracking, ITUE301 Set A, D25CE149, batch A.
 
@@ -105,7 +105,7 @@ Real Postman desktop screenshots show a 201 booking, 400 invalid weight, 409 dup
 | README measurements and scaling analysis | Sections above |
 | Report evidence | Required screenshots and measured outputs included in the report |
 
-The repository name remains itue301--exam-d25ce149-A at the user's explicit request. The PDF specifies itue301-exam-d25ce149-A. Faculty Google Form submission remains pending.
+Faculty Google Form submission remains pending.
 
 
 ## Clean installation and production verification
