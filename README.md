@@ -63,18 +63,18 @@ Validated registration role, duplicate email 409, authentication, owner-only can
 
 ## Task 5 cache measurements
 
-Measured response times from Newman, in milliseconds, against the local MongoDB service. Each MISS follows an agent toggle which invalidates the cache.
+Measured in the real Postman desktop app against the local audit API. The first MISS follows TTL expiry. The next two MISS responses follow agent hub toggles, which invalidate the cache. The second toggle restores the original hub availability.
 
 | Run | MISS ms | HIT ms |
 | --- | ---: | ---: |
-| 1 | 9 | 6 |
-| 2 | 7 | 4 |
-| 3 | 8 | 5 |
-| Average | 8.00 | 5.00 |
+| 1 | 91 | 19 |
+| 2 | 19 | 23 |
+| 3 | 21 | 19 |
+| Average | 43.67 | 20.33 |
 
-The cache HIT average was 3 ms lower in this local sample because the cached response avoids a MongoDB read.
+The HIT average was 23.33 ms lower in this sample. Individual timings vary, including a 23 ms HIT after a 19 ms MISS. All six screenshots and the measured values are in evidence/postman-timings.json and evidence/postman-*.png.
 
-The shared custom EventEmitter emits parcel-booked after persistence. The separately registered notification listener logs start, waits two seconds asynchronously, and logs done. The measured booking response took 23.39 ms and its request log precedes the matching notification completion. See evidence/notification.log.
+The custom EventEmitter emits parcel-booked after the parcel is saved. Its separate listener waits two seconds asynchronously. For the booking captured in Postman, the server logged its 201 response in 126.31 ms, before the matching notification completed 2.007 seconds after it started. Postman measured 152 ms for the complete client request. See evidence/notification-postman.log.
 
 ## Scaling analysis
 
@@ -88,8 +88,7 @@ Shared persistent state lets API instances remain stateless and independently re
 
 D25CE149_SetA_Report.pdf contains implementation evidence and measured results. Browser checks cover login, protected routes, role redirects, filtering without a second request, live charge, booking, cancellation and logout.
 
-After refreshing permissions, both desktop apps could launch. Postman remained on its startup loading screen and desktop window discovery timed out. The report labels Newman API output and direct MongoDB document evidence accordingly. These replace the requested Postman desktop and Compass screenshots. The source repository follows the exact URL supplied by the user, including the double hyphen.
-
+Real Postman desktop screenshots show a 201 booking, 400 invalid weight, 409 duplicate email, three MISS/HIT pairs, and an agent hub toggle. MongoDB Compass shows the same Postman-created parcel saved in the Parcel collection of swiftparcel_seta_audit_20261208. The report also includes frontend, build, Network and saved server-log evidence.
 
 ## Set A verification
 
@@ -104,8 +103,6 @@ After refreshing permissions, both desktop apps could launch. Postman remained o
 | TTL cache, HIT/MISS headers and invalidation | Three measured MISS/HIT pairs and API assertions |
 | EventEmitter and two-second background notification | events, listeners and notification.log |
 | README measurements and scaling analysis | Sections above |
-| Report evidence | Screenshots and measured outputs included, with the gaps listed below |
-
-The remaining screenshot requirements are the Postman desktop 201, error and cache captures, and a MongoDB Compass/Atlas saved-document capture. Desktop startup and window discovery prevent these captures. The Postman browser client also requires sign-in. Existing report pages explicitly identify the available Newman and direct MongoDB evidence.
+| Report evidence | Required screenshots and measured outputs included in the report |
 
 The repository name remains itue301--exam-d25ce149-A at the user's explicit request. The PDF specifies itue301-exam-d25ce149-A. Faculty Google Form submission remains pending.

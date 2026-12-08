@@ -1,0 +1,3 @@
+[NOTIFY] start 2026-12-08T08:49:46.703Z SP-edfcb930-aa84-4f9a-8ad3-3862bd4ea01a
+[POST] [/api/v1/parcels] [201] [126.31 ms]
+[NOTIFY] done 2026-12-08T08:49:48.710Z SP-edfcb930-aa84-4f9a-8ad3-3862bd4ea01a simulated notice for customer.1796718957196@example.test to Ahmedabad

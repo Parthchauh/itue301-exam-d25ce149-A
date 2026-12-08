@@ -1,0 +1,19 @@
+{
+  "source": "Postman desktop 11.5.0",
+  "miss": [
+    91,
+    19,
+    21
+  ],
+  "hit": [
+    19,
+    23,
+    19
+  ],
+  "averageMiss": 43.666666666666664,
+  "averageHit": 20.333333333333332,
+  "bookingTrackingId": "SP-edfcb930-aa84-4f9a-8ad3-3862bd4ea01a",
+  "bookingResponseMs": 152,
+  "database": "swiftparcel_seta_audit_20261208",
+  "note": "First MISS follows TTL expiry. Second and third MISS follow agent hub toggles. Hub availability was restored."
+}
