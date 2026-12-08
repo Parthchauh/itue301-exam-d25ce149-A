@@ -55,7 +55,7 @@ The separate AgentPanel chunk is 1133 bytes. The small panel makes the lazy runt
 
 ## Task 3 verification
 
-A Postman collection is included in evidence/SwiftParcel.postman_collection.json. The measured run used Newman, Postman's command-line runner, against the real MongoDB database. It completed 34 requests and 54 assertions with zero failures.
+A Postman collection is included in evidence/SwiftParcel.postman_collection.json. The measured run used Newman, Postman's command-line runner, against the real MongoDB database. The original performance run completed 34 requests and 54 assertions. The expanded Set A audit completed 48 requests and 71 assertions with zero failures in a separate MongoDB database. Both runs are saved under evidence/.
 
 The collection environment requires baseUrl, customerEmail (unused email), agentEmail, otherEmail (empty customer account) and password. Run against a disposable database after seeding. API results with tokens omitted are in evidence/api-results.json.
 
@@ -88,4 +88,24 @@ Shared persistent state lets API instances remain stateless and independently re
 
 D25CE149_SetA_Report.pdf contains implementation evidence and measured results. Browser checks cover login, protected routes, role redirects, filtering without a second request, live charge, booking, cancellation and logout.
 
-Desktop helper discovery timed out during the initial session. The report labels Newman API output and direct MongoDB document evidence accordingly. These replace the requested Postman desktop and Compass screenshots. The source repository follows the exact URL supplied by the user, including the double hyphen.
+After refreshing permissions, both desktop apps could launch. Postman remained on its startup loading screen and desktop window discovery timed out. The report labels Newman API output and direct MongoDB document evidence accordingly. These replace the requested Postman desktop and Compass screenshots. The source repository follows the exact URL supplied by the user, including the double hyphen.
+
+
+## Set A verification
+
+| Requirement | Source or verification |
+| --- | --- |
+| Required pages, components, routing and AuthContext | frontend/src, browser workflow passed |
+| API-driven parcel list, local status filter and cancellation | MyParcelsPage, browser workflow passed |
+| Agent-only lazy route and separate bundle | App.jsx, build and DevTools screenshots |
+| Eight REST endpoints, JWT, bcrypt and middleware pipeline | backend/routes and backend/middleware, API assertions passed |
+| Exact collections, schema constraints and compound index | backend/models, live MongoDB checks |
+| Hub availability, server charge, ownership and status flow | API assertions including delivered terminal state |
+| TTL cache, HIT/MISS headers and invalidation | Three measured MISS/HIT pairs and API assertions |
+| EventEmitter and two-second background notification | events, listeners and notification.log |
+| README measurements and scaling analysis | Sections above |
+| Report evidence | Screenshots and measured outputs included, with the gaps listed below |
+
+The remaining screenshot requirements are the Postman desktop 201, error and cache captures, and a MongoDB Compass/Atlas saved-document capture. Desktop startup and window discovery prevent these captures. The Postman browser client also requires sign-in. Existing report pages explicitly identify the available Newman and direct MongoDB evidence.
+
+The repository name remains itue301--exam-d25ce149-A at the user's explicit request. The PDF specifies itue301-exam-d25ce149-A. Faculty Google Form submission remains pending.

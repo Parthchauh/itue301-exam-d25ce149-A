@@ -1,0 +1,942 @@
+{
+  "records": [
+    {
+      "name": "Register customer",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/auth/register",
+      "status": 201,
+      "ms": 272,
+      "body": {
+        "customer": {
+          "id": "6b17c16eb3fb79a315d00323",
+          "name": "Demo Customer",
+          "email": "customer.1796718957196@example.test",
+          "phone": "",
+          "role": "customer"
+        }
+      }
+    },
+    {
+      "name": "Duplicate email",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/auth/register",
+      "status": 409,
+      "ms": 176,
+      "body": {
+        "success": false,
+        "message": "Email already registered."
+      }
+    },
+    {
+      "name": "Sign in customer",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/auth/login",
+      "status": 200,
+      "ms": 119,
+      "body": {
+        "customer": {
+          "id": "6b17c16eb3fb79a315d00323",
+          "name": "Demo Customer",
+          "email": "customer.1796718957196@example.test",
+          "phone": "",
+          "role": "customer"
+        },
+        "token": "[omitted]"
+      }
+    },
+    {
+      "name": "Sign in agent",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/auth/login",
+      "status": 200,
+      "ms": 97,
+      "body": {
+        "customer": {
+          "id": "6b17c16db2291b73dd8e1ca6",
+          "name": "Demo Agent",
+          "email": "agent.1796718957196@example.test",
+          "role": "agent"
+        },
+        "token": "[omitted]"
+      }
+    },
+    {
+      "name": "Sign in other",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/auth/login",
+      "status": 200,
+      "ms": 97,
+      "body": {
+        "customer": {
+          "id": "6b17c16db2291b73dd8e1ca7",
+          "name": "Second Customer",
+          "email": "other.1796718957196@example.test",
+          "role": "customer"
+        },
+        "token": "[omitted]"
+      }
+    },
+    {
+      "name": "Read hubs",
+      "method": "GET",
+      "url": "http://localhost:4187/api/v1/hubs",
+      "status": 200,
+      "ms": 12,
+      "cache": "MISS",
+      "body": [
+        {
+          "_id": "6b17c11955854d199665775e",
+          "pincode": "388001",
+          "name": "Anand Central",
+          "__v": 0,
+          "city": "Anand",
+          "createdAt": "2026-12-08T08:34:33.021Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:34:33.021Z"
+        },
+        {
+          "_id": "6b17c11955854d199665775f",
+          "name": "Surat Gateway",
+          "pincode": "395003",
+          "__v": 0,
+          "city": "Surat",
+          "createdAt": "2026-12-08T08:34:33.368Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:34:33.368Z"
+        },
+        {
+          "_id": "6b17c11955854d1996657760",
+          "pincode": "390001",
+          "name": "Vadodara East",
+          "__v": 0,
+          "city": "Vadodara",
+          "createdAt": "2026-12-08T08:34:33.378Z",
+          "isOperational": false,
+          "updatedAt": "2026-12-08T08:34:33.378Z"
+        }
+      ]
+    },
+    {
+      "name": "Invalidate hubs 1",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/hubs/6b17c11955854d1996657760",
+      "status": 200,
+      "ms": 54,
+      "body": {
+        "_id": "6b17c11955854d1996657760",
+        "pincode": "390001",
+        "name": "Vadodara East",
+        "__v": 0,
+        "city": "Vadodara",
+        "createdAt": "2026-12-08T08:34:33.378Z",
+        "isOperational": true,
+        "updatedAt": "2026-12-08T08:35:59.528Z"
+      }
+    },
+    {
+      "name": "MISS 1",
+      "method": "GET",
+      "url": "http://localhost:4187/api/v1/hubs",
+      "status": 200,
+      "ms": 7,
+      "cache": "MISS",
+      "body": [
+        {
+          "_id": "6b17c11955854d199665775e",
+          "pincode": "388001",
+          "name": "Anand Central",
+          "__v": 0,
+          "city": "Anand",
+          "createdAt": "2026-12-08T08:34:33.021Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:34:33.021Z"
+        },
+        {
+          "_id": "6b17c11955854d199665775f",
+          "name": "Surat Gateway",
+          "pincode": "395003",
+          "__v": 0,
+          "city": "Surat",
+          "createdAt": "2026-12-08T08:34:33.368Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:34:33.368Z"
+        },
+        {
+          "_id": "6b17c11955854d1996657760",
+          "pincode": "390001",
+          "name": "Vadodara East",
+          "__v": 0,
+          "city": "Vadodara",
+          "createdAt": "2026-12-08T08:34:33.378Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:35:59.528Z"
+        }
+      ]
+    },
+    {
+      "name": "HIT 1",
+      "method": "GET",
+      "url": "http://localhost:4187/api/v1/hubs",
+      "status": 200,
+      "ms": 7,
+      "cache": "HIT",
+      "body": [
+        {
+          "_id": "6b17c11955854d199665775e",
+          "pincode": "388001",
+          "name": "Anand Central",
+          "__v": 0,
+          "city": "Anand",
+          "createdAt": "2026-12-08T08:34:33.021Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:34:33.021Z"
+        },
+        {
+          "_id": "6b17c11955854d199665775f",
+          "name": "Surat Gateway",
+          "pincode": "395003",
+          "__v": 0,
+          "city": "Surat",
+          "createdAt": "2026-12-08T08:34:33.368Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:34:33.368Z"
+        },
+        {
+          "_id": "6b17c11955854d1996657760",
+          "pincode": "390001",
+          "name": "Vadodara East",
+          "__v": 0,
+          "city": "Vadodara",
+          "createdAt": "2026-12-08T08:34:33.378Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:35:59.528Z"
+        }
+      ]
+    },
+    {
+      "name": "Invalidate hubs 2",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/hubs/6b17c11955854d1996657760",
+      "status": 200,
+      "ms": 8,
+      "body": {
+        "_id": "6b17c11955854d1996657760",
+        "pincode": "390001",
+        "name": "Vadodara East",
+        "__v": 0,
+        "city": "Vadodara",
+        "createdAt": "2026-12-08T08:34:33.378Z",
+        "isOperational": false,
+        "updatedAt": "2026-12-08T08:35:59.840Z"
+      }
+    },
+    {
+      "name": "MISS 2",
+      "method": "GET",
+      "url": "http://localhost:4187/api/v1/hubs",
+      "status": 200,
+      "ms": 8,
+      "cache": "MISS",
+      "body": [
+        {
+          "_id": "6b17c11955854d199665775e",
+          "pincode": "388001",
+          "name": "Anand Central",
+          "__v": 0,
+          "city": "Anand",
+          "createdAt": "2026-12-08T08:34:33.021Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:34:33.021Z"
+        },
+        {
+          "_id": "6b17c11955854d199665775f",
+          "name": "Surat Gateway",
+          "pincode": "395003",
+          "__v": 0,
+          "city": "Surat",
+          "createdAt": "2026-12-08T08:34:33.368Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:34:33.368Z"
+        },
+        {
+          "_id": "6b17c11955854d1996657760",
+          "pincode": "390001",
+          "name": "Vadodara East",
+          "__v": 0,
+          "city": "Vadodara",
+          "createdAt": "2026-12-08T08:34:33.378Z",
+          "isOperational": false,
+          "updatedAt": "2026-12-08T08:35:59.840Z"
+        }
+      ]
+    },
+    {
+      "name": "HIT 2",
+      "method": "GET",
+      "url": "http://localhost:4187/api/v1/hubs",
+      "status": 200,
+      "ms": 4,
+      "cache": "HIT",
+      "body": [
+        {
+          "_id": "6b17c11955854d199665775e",
+          "pincode": "388001",
+          "name": "Anand Central",
+          "__v": 0,
+          "city": "Anand",
+          "createdAt": "2026-12-08T08:34:33.021Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:34:33.021Z"
+        },
+        {
+          "_id": "6b17c11955854d199665775f",
+          "name": "Surat Gateway",
+          "pincode": "395003",
+          "__v": 0,
+          "city": "Surat",
+          "createdAt": "2026-12-08T08:34:33.368Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:34:33.368Z"
+        },
+        {
+          "_id": "6b17c11955854d1996657760",
+          "pincode": "390001",
+          "name": "Vadodara East",
+          "__v": 0,
+          "city": "Vadodara",
+          "createdAt": "2026-12-08T08:34:33.378Z",
+          "isOperational": false,
+          "updatedAt": "2026-12-08T08:35:59.840Z"
+        }
+      ]
+    },
+    {
+      "name": "Invalidate hubs 3",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/hubs/6b17c11955854d1996657760",
+      "status": 200,
+      "ms": 9,
+      "body": {
+        "_id": "6b17c11955854d1996657760",
+        "pincode": "390001",
+        "name": "Vadodara East",
+        "__v": 0,
+        "city": "Vadodara",
+        "createdAt": "2026-12-08T08:34:33.378Z",
+        "isOperational": true,
+        "updatedAt": "2026-12-08T08:36:00.120Z"
+      }
+    },
+    {
+      "name": "MISS 3",
+      "method": "GET",
+      "url": "http://localhost:4187/api/v1/hubs",
+      "status": 200,
+      "ms": 6,
+      "cache": "MISS",
+      "body": [
+        {
+          "_id": "6b17c11955854d199665775e",
+          "pincode": "388001",
+          "name": "Anand Central",
+          "__v": 0,
+          "city": "Anand",
+          "createdAt": "2026-12-08T08:34:33.021Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:34:33.021Z"
+        },
+        {
+          "_id": "6b17c11955854d199665775f",
+          "name": "Surat Gateway",
+          "pincode": "395003",
+          "__v": 0,
+          "city": "Surat",
+          "createdAt": "2026-12-08T08:34:33.368Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:34:33.368Z"
+        },
+        {
+          "_id": "6b17c11955854d1996657760",
+          "pincode": "390001",
+          "name": "Vadodara East",
+          "__v": 0,
+          "city": "Vadodara",
+          "createdAt": "2026-12-08T08:34:33.378Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:36:00.120Z"
+        }
+      ]
+    },
+    {
+      "name": "HIT 3",
+      "method": "GET",
+      "url": "http://localhost:4187/api/v1/hubs",
+      "status": 200,
+      "ms": 3,
+      "cache": "HIT",
+      "body": [
+        {
+          "_id": "6b17c11955854d199665775e",
+          "pincode": "388001",
+          "name": "Anand Central",
+          "__v": 0,
+          "city": "Anand",
+          "createdAt": "2026-12-08T08:34:33.021Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:34:33.021Z"
+        },
+        {
+          "_id": "6b17c11955854d199665775f",
+          "name": "Surat Gateway",
+          "pincode": "395003",
+          "__v": 0,
+          "city": "Surat",
+          "createdAt": "2026-12-08T08:34:33.368Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:34:33.368Z"
+        },
+        {
+          "_id": "6b17c11955854d1996657760",
+          "pincode": "390001",
+          "name": "Vadodara East",
+          "__v": 0,
+          "city": "Vadodara",
+          "createdAt": "2026-12-08T08:34:33.378Z",
+          "isOperational": true,
+          "updatedAt": "2026-12-08T08:36:00.120Z"
+        }
+      ]
+    },
+    {
+      "name": "Restore original hub availability",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/hubs/6b17c11955854d1996657760",
+      "status": 200,
+      "ms": 13,
+      "body": {
+        "_id": "6b17c11955854d1996657760",
+        "pincode": "390001",
+        "name": "Vadodara East",
+        "__v": 0,
+        "city": "Vadodara",
+        "createdAt": "2026-12-08T08:34:33.378Z",
+        "isOperational": false,
+        "updatedAt": "2026-12-08T08:36:00.386Z"
+      }
+    },
+    {
+      "name": "Book express parcel",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/parcels",
+      "status": 201,
+      "ms": 29,
+      "body": {
+        "trackingId": "SP-7b3ca405-7a0c-4422-baa4-d0ef8059b1a0",
+        "customerId": "6b17c16eb3fb79a315d00323",
+        "originHubId": "6b17c11955854d199665775e",
+        "destinationCity": "Ahmedabad",
+        "weightKg": 2,
+        "serviceType": "express",
+        "charge": 135,
+        "status": "booked",
+        "_id": "6b17c170b3fb79a315d00334",
+        "createdAt": "2026-12-08T08:36:00.513Z",
+        "updatedAt": "2026-12-08T08:36:00.513Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "Invalid weight",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/parcels",
+      "status": 400,
+      "ms": 6,
+      "body": {
+        "success": false,
+        "message": "Weight must be a number between 0.1 and 30 kg."
+      }
+    },
+    {
+      "name": "Unavailable origin",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/parcels",
+      "status": 400,
+      "ms": 6,
+      "body": {
+        "success": false,
+        "message": "Origin hub is unavailable."
+      }
+    },
+    {
+      "name": "Customer cannot toggle a hub",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/hubs/6b17c11955854d199665775e",
+      "status": 403,
+      "ms": 4,
+      "body": {
+        "success": false,
+        "message": "Your role cannot perform this action."
+      }
+    },
+    {
+      "name": "Parcel ownership",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/parcels/6b17c170b3fb79a315d00334/cancel",
+      "status": 403,
+      "ms": 10,
+      "body": {
+        "success": false,
+        "message": "Only the owner may cancel."
+      }
+    },
+    {
+      "name": "Reject a skipped stage",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/parcels/6b17c170b3fb79a315d00334/status",
+      "status": 400,
+      "ms": 13,
+      "body": {
+        "success": false,
+        "message": "Move forward exactly one delivery stage."
+      }
+    },
+    {
+      "name": "Dispatch parcel",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/parcels/6b17c170b3fb79a315d00334/status",
+      "status": 200,
+      "ms": 9,
+      "body": {
+        "_id": "6b17c170b3fb79a315d00334",
+        "trackingId": "SP-7b3ca405-7a0c-4422-baa4-d0ef8059b1a0",
+        "customerId": "6b17c16eb3fb79a315d00323",
+        "originHubId": "6b17c11955854d199665775e",
+        "destinationCity": "Ahmedabad",
+        "weightKg": 2,
+        "serviceType": "express",
+        "charge": 135,
+        "status": "in-transit",
+        "createdAt": "2026-12-08T08:36:00.513Z",
+        "updatedAt": "2026-12-08T08:36:01.074Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "Reject backward move",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/parcels/6b17c170b3fb79a315d00334/status",
+      "status": 400,
+      "ms": 6,
+      "body": {
+        "success": false,
+        "message": "Choose a forward delivery status."
+      }
+    },
+    {
+      "name": "Reject late cancellation",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/parcels/6b17c170b3fb79a315d00334/cancel",
+      "status": 400,
+      "ms": 13,
+      "body": {
+        "success": false,
+        "message": "Only booked parcels can be cancelled."
+      }
+    },
+    {
+      "name": "Book standard parcel",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/parcels",
+      "status": 201,
+      "ms": 15,
+      "body": {
+        "trackingId": "SP-e7a275c0-a8e3-4e96-9301-62c50ea5b847",
+        "customerId": "6b17c16eb3fb79a315d00323",
+        "originHubId": "6b17c11955854d199665775e",
+        "destinationCity": "Rajkot",
+        "weightKg": 3.5,
+        "serviceType": "standard",
+        "charge": 120,
+        "status": "booked",
+        "_id": "6b17c171b3fb79a315d0033f",
+        "createdAt": "2026-12-08T08:36:01.327Z",
+        "updatedAt": "2026-12-08T08:36:01.327Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "Book second standard parcel",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/parcels",
+      "status": 201,
+      "ms": 13,
+      "body": {
+        "trackingId": "SP-8fb7b539-4c47-49ec-b327-f28257aa9322",
+        "customerId": "6b17c16eb3fb79a315d00323",
+        "originHubId": "6b17c11955854d199665775e",
+        "destinationCity": "Vadodara",
+        "weightKg": 1.5,
+        "serviceType": "standard",
+        "charge": 80,
+        "status": "booked",
+        "_id": "6b17c171b3fb79a315d00343",
+        "createdAt": "2026-12-08T08:36:01.438Z",
+        "updatedAt": "2026-12-08T08:36:01.438Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "Cancel booked parcel",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/parcels/6b17c171b3fb79a315d00343/cancel",
+      "status": 200,
+      "ms": 8,
+      "body": {
+        "_id": "6b17c171b3fb79a315d00343",
+        "trackingId": "SP-8fb7b539-4c47-49ec-b327-f28257aa9322",
+        "customerId": "6b17c16eb3fb79a315d00323",
+        "originHubId": "6b17c11955854d199665775e",
+        "destinationCity": "Vadodara",
+        "weightKg": 1.5,
+        "serviceType": "standard",
+        "charge": 80,
+        "status": "cancelled",
+        "createdAt": "2026-12-08T08:36:01.438Z",
+        "updatedAt": "2026-12-08T08:36:01.525Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "Reject dispatch after cancellation",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/parcels/6b17c171b3fb79a315d00343/status",
+      "status": 400,
+      "ms": 13,
+      "body": {
+        "success": false,
+        "message": "Move forward exactly one delivery stage."
+      }
+    },
+    {
+      "name": "List customer parcels",
+      "method": "GET",
+      "url": "http://localhost:4187/api/v1/parcels/my",
+      "status": 200,
+      "ms": 24,
+      "body": [
+        {
+          "_id": "6b17c171b3fb79a315d00343",
+          "trackingId": "SP-8fb7b539-4c47-49ec-b327-f28257aa9322",
+          "customerId": "6b17c16eb3fb79a315d00323",
+          "originHubId": {
+            "_id": "6b17c11955854d199665775e",
+            "name": "Anand Central",
+            "city": "Anand"
+          },
+          "destinationCity": "Vadodara",
+          "weightKg": 1.5,
+          "serviceType": "standard",
+          "charge": 80,
+          "status": "cancelled",
+          "createdAt": "2026-12-08T08:36:01.438Z",
+          "updatedAt": "2026-12-08T08:36:01.525Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b17c171b3fb79a315d0033f",
+          "trackingId": "SP-e7a275c0-a8e3-4e96-9301-62c50ea5b847",
+          "customerId": "6b17c16eb3fb79a315d00323",
+          "originHubId": {
+            "_id": "6b17c11955854d199665775e",
+            "name": "Anand Central",
+            "city": "Anand"
+          },
+          "destinationCity": "Rajkot",
+          "weightKg": 3.5,
+          "serviceType": "standard",
+          "charge": 120,
+          "status": "booked",
+          "createdAt": "2026-12-08T08:36:01.327Z",
+          "updatedAt": "2026-12-08T08:36:01.327Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b17c170b3fb79a315d00334",
+          "trackingId": "SP-7b3ca405-7a0c-4422-baa4-d0ef8059b1a0",
+          "customerId": "6b17c16eb3fb79a315d00323",
+          "originHubId": {
+            "_id": "6b17c11955854d199665775e",
+            "name": "Anand Central",
+            "city": "Anand"
+          },
+          "destinationCity": "Ahmedabad",
+          "weightKg": 2,
+          "serviceType": "express",
+          "charge": 135,
+          "status": "in-transit",
+          "createdAt": "2026-12-08T08:36:00.513Z",
+          "updatedAt": "2026-12-08T08:36:01.074Z",
+          "__v": 0
+        }
+      ]
+    },
+    {
+      "name": "Other customer has own list",
+      "method": "GET",
+      "url": "http://localhost:4187/api/v1/parcels/my",
+      "status": 200,
+      "ms": 9,
+      "body": []
+    },
+    {
+      "name": "Missing bearer token",
+      "method": "GET",
+      "url": "http://localhost:4187/api/v1/parcels/my",
+      "status": 401,
+      "ms": 5,
+      "body": {
+        "success": false,
+        "message": "Please sign in again."
+      }
+    },
+    {
+      "name": "Invalid object identifier",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/parcels/invalid/status",
+      "status": 400,
+      "ms": 6,
+      "body": {
+        "success": false,
+        "message": "Invalid identifier or field value."
+      }
+    },
+    {
+      "name": "Unknown route",
+      "method": "GET",
+      "url": "http://localhost:4187/api/v1/unknown",
+      "status": 404,
+      "ms": 5,
+      "body": {
+        "success": false,
+        "message": "Route not found."
+      }
+    },
+    {
+      "name": "Invalid bearer token",
+      "method": "GET",
+      "url": "http://localhost:4187/api/v1/parcels/my",
+      "status": 401,
+      "ms": 5,
+      "body": {
+        "success": false,
+        "message": "Please sign in again."
+      }
+    },
+    {
+      "name": "Schema validation messages",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/auth/register",
+      "status": 400,
+      "ms": 191,
+      "body": {
+        "success": false,
+        "message": "Validation failed.",
+        "errors": [
+          "Path `name` is required."
+        ]
+      }
+    },
+    {
+      "name": "Reject empty destination",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/parcels",
+      "status": 400,
+      "ms": 5,
+      "body": {
+        "success": false,
+        "message": "Enter the destination city."
+      }
+    },
+    {
+      "name": "Reject numeric string weight",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/parcels",
+      "status": 400,
+      "ms": 5,
+      "body": {
+        "success": false,
+        "message": "Weight must be a number between 0.1 and 30 kg."
+      }
+    },
+    {
+      "name": "Reject weight below minimum",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/parcels",
+      "status": 400,
+      "ms": 9,
+      "body": {
+        "success": false,
+        "message": "Weight must be a number between 0.1 and 30 kg."
+      }
+    },
+    {
+      "name": "Reject invalid service",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/parcels",
+      "status": 400,
+      "ms": 7,
+      "body": {
+        "success": false,
+        "message": "Choose standard or express service."
+      }
+    },
+    {
+      "name": "Reject absent origin hub",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/parcels",
+      "status": 400,
+      "ms": 7,
+      "body": {
+        "success": false,
+        "message": "Origin hub is unavailable."
+      }
+    },
+    {
+      "name": "Reject customer status updates",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/parcels/6b17c170b3fb79a315d00334/status",
+      "status": 403,
+      "ms": 5,
+      "body": {
+        "success": false,
+        "message": "Your role cannot perform this action."
+      }
+    },
+    {
+      "name": "Unknown parcel status target",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/parcels/000000000000000000000001/status",
+      "status": 404,
+      "ms": 208,
+      "body": {
+        "success": false,
+        "message": "Parcel not found."
+      }
+    },
+    {
+      "name": "Out for delivery",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/parcels/6b17c170b3fb79a315d00334/status",
+      "status": 200,
+      "ms": 12,
+      "body": {
+        "_id": "6b17c170b3fb79a315d00334",
+        "trackingId": "SP-7b3ca405-7a0c-4422-baa4-d0ef8059b1a0",
+        "customerId": "6b17c16eb3fb79a315d00323",
+        "originHubId": "6b17c11955854d199665775e",
+        "destinationCity": "Ahmedabad",
+        "weightKg": 2,
+        "serviceType": "express",
+        "charge": 135,
+        "status": "out-for-delivery",
+        "createdAt": "2026-12-08T08:36:00.513Z",
+        "updatedAt": "2026-12-08T08:36:03.570Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "Complete delivery",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/parcels/6b17c170b3fb79a315d00334/status",
+      "status": 200,
+      "ms": 23,
+      "body": {
+        "_id": "6b17c170b3fb79a315d00334",
+        "trackingId": "SP-7b3ca405-7a0c-4422-baa4-d0ef8059b1a0",
+        "customerId": "6b17c16eb3fb79a315d00323",
+        "originHubId": "6b17c11955854d199665775e",
+        "destinationCity": "Ahmedabad",
+        "weightKg": 2,
+        "serviceType": "express",
+        "charge": 135,
+        "status": "delivered",
+        "createdAt": "2026-12-08T08:36:00.513Z",
+        "updatedAt": "2026-12-08T08:36:03.667Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "Delivered is terminal",
+      "method": "PATCH",
+      "url": "http://localhost:4187/api/v1/parcels/6b17c170b3fb79a315d00334/status",
+      "status": 400,
+      "ms": 8,
+      "body": {
+        "success": false,
+        "message": "Move forward exactly one delivery stage."
+      }
+    },
+    {
+      "name": "Rounded server charge",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/parcels",
+      "status": 201,
+      "ms": 17,
+      "body": {
+        "trackingId": "SP-9a01e310-e675-4fc0-ac20-3057d160e99b",
+        "customerId": "6b17c16eb3fb79a315d00323",
+        "originHubId": "6b17c11955854d199665775e",
+        "destinationCity": "Nadiad",
+        "weightKg": 2.25,
+        "serviceType": "express",
+        "charge": 143,
+        "status": "booked",
+        "_id": "6b17c173b3fb79a315d00356",
+        "createdAt": "2026-12-08T08:36:03.890Z",
+        "updatedAt": "2026-12-08T08:36:03.890Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "Default standard service",
+      "method": "POST",
+      "url": "http://localhost:4187/api/v1/parcels",
+      "status": 201,
+      "ms": 34,
+      "body": {
+        "trackingId": "SP-92890d8b-a2a3-4ab4-8672-677a33863f6f",
+        "customerId": "6b17c16eb3fb79a315d00323",
+        "originHubId": "6b17c11955854d199665775e",
+        "destinationCity": "Nadiad",
+        "weightKg": 2.25,
+        "serviceType": "standard",
+        "charge": 95,
+        "status": "booked",
+        "_id": "6b17c174b3fb79a315d0035a",
+        "createdAt": "2026-12-08T08:36:04.030Z",
+        "updatedAt": "2026-12-08T08:36:04.030Z",
+        "__v": 0
+      }
+    }
+  ],
+  "saved": {
+    "_id": "6b17c170b3fb79a315d00334",
+    "trackingId": "SP-7b3ca405-7a0c-4422-baa4-d0ef8059b1a0",
+    "customerId": "6b17c16eb3fb79a315d00323",
+    "originHubId": "6b17c11955854d199665775e",
+    "destinationCity": "Ahmedabad",
+    "weightKg": 2,
+    "serviceType": "express",
+    "charge": 135,
+    "status": "delivered",
+    "createdAt": "2026-12-08T08:36:00.513Z",
+    "updatedAt": "2026-12-08T08:36:03.667Z",
+    "__v": 0
+  },
+  "assertions": {
+    "total": 71,
+    "pending": 0,
+    "failed": 0
+  },
+  "failures": []
+}
