@@ -106,3 +106,19 @@ Real Postman desktop screenshots show a 201 booking, 400 invalid weight, 409 dup
 | Report evidence | Required screenshots and measured outputs included in the report |
 
 The repository name remains itue301--exam-d25ce149-A at the user's explicit request. The PDF specifies itue301-exam-d25ce149-A. Faculty Google Form submission remains pending.
+
+
+## Clean installation and production verification
+
+Verified a clean Git checkout using Node.js 22.23.5 and the committed lockfiles on 8 December 2026.
+
+- Backend and frontend npm ci passed.
+- MongoDB seeding and npm start passed.
+- The Vite production build and npm run preview passed, including a separate AgentPanel chunk.
+- All 71 assertions passed across 48 API requests.
+- Production browser checks passed registration, login, booking, live charge, cancellation without refetch, filtering, logout and agent access.
+- Additional browser checks passed all five badge colors, conditional controls, protected routes, loading, exact failure text and logout on 401.
+
+The verification used separate ports and a separate MongoDB database. The local review app remains at http://localhost:5173. Results are saved in evidence/final-verification.json and evidence/clean-verification-results.json.
+
+The current GitHub tree contains one report at D25CE149_SetA_Report.pdf, updated with the real desktop screenshots and these verification results.

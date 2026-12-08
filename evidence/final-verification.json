@@ -1,0 +1,19 @@
+{
+  "node": "22.23.5",
+  "sourceCommit": "08181022b02b1e5579d02a865c7c5bf777d7e7a1",
+  "frontendInstall": "npm ci passed, 69 packages",
+  "backendInstall": "npm ci passed, 104 packages",
+  "backendStartup": "npm run seed and npm start passed",
+  "frontendProduction": "npm run build and npm run preview passed",
+  "apiRequests": 48,
+  "apiAssertions": {
+    "total": 71,
+    "pending": 0,
+    "failed": 0
+  },
+  "productionWorkflow": "Production workflow passed: protected redirect, UI registration/login, live express charge, booking, response tracking ID, owner cancellation without refetch, local filter, logout, agent panel and rejected cancelled-parcel transition.",
+  "frontendAudit": "UI audit passed: all five badge colors, EXPRESS conditions, booked-only cancellation, local filtering, role guard, exact error text, loading and 401 logout.",
+  "verificationApiPort": 4191,
+  "verificationFrontendPort": 5190,
+  "localReviewFrontend": "http://localhost:5173"
+}
